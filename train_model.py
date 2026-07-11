@@ -22,12 +22,14 @@ def train_model(csv_path="master_laptop_dataset.csv"):
     # --------------------------
     # Missing Values
     # --------------------------
-    for col in df.columns:
-        if df[col].dtype == "object":
-            df[col] = df[col].fillna(df[col].mode()[0])
-        else:
-            df[col] = df[col].fillna(df[col].median())
+    from pandas.api.types import is_numeric_dtype
 
+    for col in df.columns:
+
+        if is_numeric_dtype(df[col]):
+            df[col] = df[col].fillna(df[col].median())
+        else:
+            df[col] = df[col].fillna(df[col].mode().iloc[0])
     # --------------------------
     # Clean Price
     # --------------------------

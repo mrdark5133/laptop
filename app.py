@@ -2,7 +2,7 @@ import streamlit as st
 import pandas as pd
 import numpy as np
 
-from laptop.train_model import train_model
+from train_model import train_model
 
 # ===========================================================
 # PAGE CONFIGURATION
